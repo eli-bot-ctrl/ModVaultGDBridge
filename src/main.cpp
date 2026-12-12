@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <Geode/modify/GameManager.hpp>
 #include <Geode/modify/AchievementManager.hpp>
 #include <fstream>
 #include <filesystem>
@@ -47,6 +48,15 @@ static void recordAchievementForModVault(const std::string& achId) {
         out << "\n}\n";
     } catch (...) {}
 }
+
+class $modify(ModVaultGMHook, GameManager) {
+    void reportAchievementWithID(char const* ach, int percent, bool dontNotify) {
+        GameManager::reportAchievementWithID(ach, percent, dontNotify);
+        if (ach != nullptr && percent >= 100) {
+            recordAchievementForModVault(std::string(ach));
+        }
+    }
+};
 
 class $modify(ModVaultAchievementHook, AchievementManager) {
     void notifyAchievementWithID(char const* ach) {
