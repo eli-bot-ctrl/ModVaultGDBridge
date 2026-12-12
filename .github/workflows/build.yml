@@ -6,13 +6,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    name: Build Windows .geode
-    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@main
-    with:
-      windows: true
-      macos: false
-      android32: false
-      android64: false
-      ios: false
-      sdk: v4.2.0
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          platform: win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModVaultGDBridge-win
+          path: build/*.geode
