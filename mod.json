@@ -1,7 +1,7 @@
 {
-    "geode": "4.6.1",
+    "geode": "6.1.0",
     "gd": {
-        "win": "2.2074"
+        "win": "2.2091"
     },
     "id": "eli.modvault_gd_bridge",
     "name": "ModVault Achievement Bridge",
