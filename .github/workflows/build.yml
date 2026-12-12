@@ -1,0 +1,18 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Windows .geode
+    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@main
+    with:
+      windows: true
+      macos: false
+      android32: false
+      android64: false
+      ios: false
+      sdk: v4.2.0
