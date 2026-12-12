@@ -13,3 +13,7 @@ jobs:
       - uses: geode-sdk/build-geode-mod@main
         with:
           sdk: latest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModVaultGDBridge-win
+          path: "**/*.geode"
