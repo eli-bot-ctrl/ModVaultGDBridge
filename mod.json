@@ -1,0 +1,11 @@
+{
+    "geode": "4.0.0",
+    "gd": {
+        "win": "2.2074"
+    },
+    "id": "eli.modvault_gd_bridge",
+    "name": "ModVault Achievement Bridge",
+    "version": "v1.0.0",
+    "developer": "eli-bot-ctrl",
+    "description": "Instantly reports Geometry Dash achievement unlocks to ModVault so your overlay pops mid-level!"
+}
